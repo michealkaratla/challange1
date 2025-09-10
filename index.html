@@ -1,1 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Fashion Street Dashboard</title>
+<style>
+  /* Reset & base */
+  * {
+    margin: 0; padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+  }
+  body {
+    background: #fffaf6;
+    color: #333;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  img {
+    max-width: 100%;
+    border-radius: 12px;
+    transition: transform 0.3s ease;
+    cursor: pointer;
+  }
+  img:hover {
+    transform: scale(1.05);
+  }
+
+  header {
+    background-color: #d94242;
+    color: #fff;
+    text-align: center;
+    padding: 25px 15px;
+    font-weight: 700;
+    font-size: 2.5rem;
+    letter-spacing: 3px;
+    box-shadow: 0 5px 15px rgba(217, 66, 66, 0.6);
+  }
+
+  nav {
+    margin: 25px 0 20px;
+    text-align: center;
+    flex-wrap: wrap;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+  }
+  nav button {
+    background: #fff;
+    border: 2.5px solid #d94242;
+    color: #d94242;
+    padding: 12px 28px;
+    font-weight: 600;
+    font-size: 1rem;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+  }
+  nav button:hover, nav button.active {
+    background-color: #d94242;
+    color: #fff;
+    box-shadow: 0 6px 18px rgba(217, 66, 66, 0.7);
+  }
+
+  main.container {
+    width: 92%;
+    max-width: 1200px;
+    margin: 0 auto 50px;
+    flex-grow: 1;
+  }
+
+  section {
+    display: none;
+    animation: fadeIn 0.6s ease forwards;
+  }
+  section.active {
+    display: block;
+  }
+  @keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+  }
+
+  section h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 2.3rem;
+    color: #d94242;
+    letter-spacing: 1.5px;
+  }
+
+  /* Search bar */
+  #searchBar {
+    display: block;
+    margin: 0 auto 30px auto;
+    padding: 12px 20px;
+    width: 100%;
+    max-width: 420px;
+    border-radius: 30px;
+    border: 2.5px solid #d94242;
+    font-size: 1rem;
+    outline: none;
+    transition: box-shadow 0.3s ease;
+  }
+  #searchBar:focus {
+    box-shadow: 0 0 10px 3px rgba(217,66,66,0.5);
+  }
+
+  /* Brands logos */
+  .brands-list {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 35px;
+  }
+  .brand-logo {
+    width: 140px;
+    filter: grayscale(100%);
+    opacity: 0.7;
+    transition: filter 0.3s ease, opacity 0.3s ease;
+    cursor: pointer;
+  }
+  .brand-logo:hover {
+    filter: grayscale(0%);
+    opacity: 1;
+  }
+
+  /* Fashion category grid */
+  .fashion-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+    gap: 25px;
+  }
+  .fashion-card {
+    background: #fff3f1;
+    border-radius: 18px;
+    box-shadow: 0 6px 15px rgba(217, 66, 66, 0.15);
+    overflow: hidden;
+    cursor: pointer;
+    transition: box-shadow 0.3s ease, transform 0.2s ease;
+    position: relative;
+  }
+  .fashion-card:hover {
+    box-shadow: 0 12px 35px rgba(217, 66, 66, 0.3);
+    transform: translateY(-8px);
+  }
+  .fashion-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+  }
+  .fashion-card .info {
+    padding: 18px 20px;
+    text-align: center;
+  }
+  .fashion-card .info h4 {
+    color: #b52f2f;
+    font-weight: 700;
+    margin-bottom: 8px;
+    font-size: 1.2rem;
+  }
+  .fashion-card .info p {
+    font-size: 0.9rem;
+    color: #555;
+  }
+  /* Discount badge */
+  .discount-badge {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background: #d94242;
+    color: white;
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 6px 10px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(217, 66, 66, 0.7);
+    user-select: none;
+  }
+
+  /* Contact section */
+  .contact-box {
+    max-width: 650px;
+    margin: 0 auto;
+    background: #fff3f1;
+    padding: 30px 35px;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(217, 66, 66, 0.2);
+    text-align: center;
+  }
+  .contact-box h3 {
+    color: #b52f2f;
+    margin-bottom: 20px;
+    font-size: 1.8rem;
+  }
+  .contact-box p {
+    font-size: 1.05rem;
+    margin: 8px 0;
+    color: #444;
+  }
+  .contact-box a {
+    color: #d94242;
+    font-weight: 600;
+  }
+
+  /* Request Button */
+  .request-btn {
+    display: block;
+    margin: 50px auto 0;
+    padding: 16px 48px;
+    font-size: 1.25rem;
+    font-weight: 700;
+    background: #d94242;
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(217, 66, 66, 0.5);
+    transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
+  }
+  .request-btn:hover {
+    background-color: #b52f2f;
+    box-shadow: 0 12px 30px rgba(181, 47, 47, 0.8);
+    transform: scale(1.07);
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    nav {
+      gap: 6px;
+    }
+    nav button {
+      padding: 10px 18px;
+      font-size: 0.9rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>FASHION STREET</header>
+
+<nav aria-label="Primary navigation">
+  <button class="tab-btn active" data-target="home">Home</button>
+  <button class="tab-btn" data-target="brands">International Brands</button>
+  <button class="tab-btn" data-target="man">Man</button>
+  <button class="tab-btn" data-target="women">Women</button>
+  <button class="tab-btn" data-target="kids">Kids</button>
+  <button class="tab-btn" data-target="genz">GEN Z</button>
+  <button class="tab-btn" data-target="studio">STUDIO</button>
+  <button class="tab-btn" data-target="contact">Contact</button>
+</nav>
+
+<main class="container" role="main" tabindex="-1">
+
+  <!-- Search bar (shown only in fashion item tabs) -->
+  <input
+    type="search"
+    id="searchBar"
+    aria-label="Search fashion items"
+    placeholder="Search fashion items..."
+    oninput="filterItems()"
+    style="display:none;"
+  />
+
+  <!-- Home Section -->
+  <section id="home" class="active" aria-label="Home section">
+    <h2>Welcome to Fashion Street</h2>
+    <p style="text-align:center; margin-bottom: 40px; font-size:1.15rem; color:#666;">
+      Explore the latest trends, international brands, and exclusive discounts on our fashion collections for Man, Women, Kids, GEN Z, and more!
+    </p>
+    <div class="fashion-grid" id="homeItems">
+      <div class="fashion-card" data-name="Casual Shirt">
+        <div class="discount-badge">15% OFF</div>
+        <img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=600&q=80" alt="Casual Shirt" />
+        <div class="info">
+          <h4>Casual Shirt</h4>
+          <p>Comfort and style combined.</p>
+        </div>
+      </div>
+      <div class="fashion-card" data-name="Trendy Dress">
+        <div class="discount-badge">20% OFF</div>
+        <img src="https://images.unsplash.com/photo-1520975699281-b5e7a9a49f26?auto=format&fit=crop&w=600&q=80" alt="Trendy Dress" />
+        <div class="info">
+          <h4>Trendy Dress</h4>
+          <p>Perfect for every occasion.</p>
+        </div>
+      </div>
+      <div class="fashion-card" data-name="Kids Outfit">
+        <div class="discount-badge">10% OFF</div>
+        <img src="https://images.unsplash.com/photo-1501594907352-04cda38ebc29?auto=format&fit=crop&w=600&q=80" alt="Kids Outfit" />
+        <div class="info">
+          <h4>Kids Outfit</h4>
+          <p>Bright & comfortable.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Brands Section -->
+  <section id="brands" aria-label="International brands">
+    <h2>International Brands</h2>
+    <div class="brands-list" aria-label="International fashion brands logos">
+      <img class="brand-logo" src="https://upload.wikimedia.org/wikipedia/commons/3/3e/US_Polo_Assn._logo.svg" alt="US Polo Logo" title="US Polo" />
+      <img class="brand-logo" src="https://upload.wikimedia.org/wikipedia/commons/f/fd/Puma_logo.svg" alt="Puma Logo" title="Puma" />
+      <img class="brand-logo" src="https://cdn.logojoy.com/wp-content/uploads/20200406103401/tones-logo.png" alt="Tones Logo" title="Tones" style="filter:none;opacity:1;width:150px;" />
+      <img class="brand-logo" src="https://upload.wikimedia.org/wikipedia/en/f/fb/Bigil_logo.png" alt="Bigil Logo" title="Bigil" style="filter:none;opacity:1;width:150px;" />
+    </div>
+  </section>
+
+  <!-- Man Section -->
+  <section id="man" aria-label="Men's fashion">
+    <h2>Men's Fashion</h2>
+    <div class="fashion-grid" id="manItems">
+      <div class="fashion-card" data-name="Men Casual Wear">
+        <div class="discount-badge">25% OFF</div>
+        <img src="https://images.unsplash.com/photo-1521334884684-d80222895322?auto=format&fit=crop&w=600&q=80" alt="Men Casual Wear" />
+        <div class="info">
+          <h4>Casual Wear</h4>
+          <p>Trendy and comfortable casual outfits.</p>
+        </div>
+      </div>
+      <div class="fashion-card" data-name="Men Formal Wear">
+        <div class="discount-badge">30% OFF</div>
+        <img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=600&q=80" alt="Men Formal Wear" />
+        <div class="info">
+          <h4>Formal Wear</h4>
+          <p>Sharp suits and tailored looks.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Women Section -->
+  <section id="women" aria-label="Women's fashion">
+    <h2>Women's Fashion</h2>
+    <div class="fashion-grid" id="womenItems">
+      <div class="fashion-card" data-name="Summer Dress">
+        <div class="discount-badge">20% OFF</div>
+        <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=600&q=80" alt="Summer Dress" />
+        <div class="info">
+          <h4>Summer Dress</h4>
+          <p>Light and breezy for warm days.</p>
+        </div>
+      </div>
+      <div class="fashion-card" data-name="Evening Gown">
+        <div class="discount-badge">35% OFF</div>
+        <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80" alt="Evening Gown" />
+        <div class="info">
+          <h4>Evening Gown</h4>
+          <p>Elegant looks for special nights.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kids Section -->
+  <section id="kids" aria-label="Kids fashion">
+    <h2>Kids' Fashion</h2>
+    <div class="fashion-grid" id="kidsItems">
+      <div class="fashion-card" data-name="Kids Casual Outfit">
+        <div class="discount-badge">15% OFF</div>
+        <img src="https://images.unsplash.com/photo-1501594907352-04cda38ebc29?auto=format&fit=crop&w=600&q=80" alt="Kids Casual Outfit" />
+        <div class="info">
+          <h4>Casual Outfit</h4>
+          <p>Fun, colorful, and comfy.</p>
+        </div>
+      </div>
+      <div class="fashion-card" data-name="Kids Party Dress">
+        <div class="discount-badge">20% OFF</div>
+        <img src="https://images.unsplash.com/photo-1495121605193-b116b5b09d10?auto=format&fit=crop&w=600&q=80" alt="Kids Party Dress" />
+        <div class="info">
+          <h4>Party Dress</h4>
+          <p>Bright and charming party wear.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GEN Z Section -->
+  <section id="genz" aria-label="GEN Z fashion">
+    <h2>GEN Z Fashion</h2>
+    <div class="fashion-grid" id="genzItems">
+      <div class="fashion-card" data-name="Streetwear Hoodie">
+        <div class="discount-badge">30% OFF</div>
+        <img src="https://images.unsplash.com/photo-1519377345644-937ef9754740?auto=format&fit=crop&w=600&q=80" alt="Streetwear Hoodie" />
+        <div class="info">
+          <h4>Streetwear Hoodie</h4>
+          <p>Cool and edgy styles.</p>
+        </div>
+      </div>
+      <div class="fashion-card" data-name="Retro Sneakers">
+        <div class="discount-badge">25% OFF</div>
+        <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=600&q=80" alt="Retro Sneakers" />
+        <div class="info">
+          <h4>Retro Sneakers</h4>
+          <p>Classic kicks with attitude.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STUDIO Section -->
+  <section id="studio" aria-label="Studio works">
+    <h2>Our Studio Works</h2>
+    <p style="text-align:center; margin-bottom: 30px; font-size:1rem; color:#555;">
+      Showcasing some of our best fashion photoshoots and designs.
+    </p>
+    <div class="fashion-grid">
+      <img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=600&q=80" alt="Studio Work 1" />
+      <img src="https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?auto=format&fit=crop&w=600&q=80" alt="Studio Work 2" />
+      <img src="https://images.unsplash.com/photo-1521334884684-d80222895322?auto=format&fit=crop&w=600&q=80" alt="Studio Work 3" />
+      <img src="https://images.unsplash.com/photo-1520975699281-b5e7a9a49f26?auto=format&fit=crop&w=600&q=80" alt="Studio Work 4" />
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" aria-label="Contact us">
+    <h2>Contact Us</h2>
+    <div class="contact-box">
+      <h3>Get in Touch</h3>
+      <p>Email: <a href="mailto:support@fashionstreet.com">support@fashionstreet.com</a></p>
+      <p>Phone: <a href="tel:+1234567890">+1 (234) 567-890</a></p>
+      <p>Address: 123 Fashion Ave, Style City, USA</p>
+      <p>Follow us on social media for the latest deals & trends!</p>
+      <div style="margin-top: 15px;">
+        <a href="https://instagram.com/fashionstreet" target="_blank" rel="noopener" style="margin-right: 15px; color:#d94242; font-weight:700;">Instagram</a>
+        <a href="https://facebook.com/fashionstreet" target="_blank" rel="noopener" style="color:#d94242; font-weight:700;">Facebook</a>
+      </div>
+    </div>
+  </section>
+
+  <button class="request-btn" aria-label="Request fashion assistance">Request Assistance</button>
+
+</main>
+
+<script>
+  // Tabs switching logic
+  const tabs = document.querySelectorAll('.tab-btn');
+  const sections = document.querySelectorAll('main section');
+  const searchBar = document.getElementById('searchBar');
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      // Remove active from tabs
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+
+      const target = tab.dataset.target;
+
+      // Show/hide sections
+      sections.forEach(section => {
+        if (section.id === target) {
+          section.classList.add('active');
+          section.focus();
+        } else {
+          section.classList.remove('active');
+        }
+      });
+
+      // Show search only on fashion item tabs (not brands, studio, contact)
+      if(['man','women','kids','genz','home'].includes(target)) {
+        searchBar.style.display = 'block';
+        searchBar.value = '';
+        filterItems(); // Reset filter on tab switch
+      } else {
+        searchBar.style.display = 'none';
+      }
+    });
+  });
+
+  // Filter fashion cards based on search input
+  function filterItems() {
+    const query = searchBar.value.toLowerCase();
+    const activeSection = document.querySelector('main section.active');
+    if (!activeSection) return;
+
+    const cards = activeSection.querySelectorAll('.fashion-card');
+    cards.forEach(card => {
+      const name = card.dataset.name.toLowerCase();
+      if (name.includes(query)) {
+        card.style.display = 'block';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+
+  // Request button interaction
+  document.querySelector('.request-btn').addEventListener('click', () => {
+    const userRequest = prompt('Please enter your fashion assistance request:');
+    if (userRequest && userRequest.trim().length > 0) {
+      alert('Thank you! Your request has been received:\n"' + userRequest + '"\nOur team will contact you soon.');
+    } else if (userRequest !== null) {
+      alert('Request cannot be empty.');
+    }
+  });
+</script>
+
+</body>
+</html>
 
